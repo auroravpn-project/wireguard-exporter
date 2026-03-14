@@ -6,13 +6,13 @@ const { logger } = require('./logger/logger.js')
 const { useParserRoute, useSetterRoute, useRemoverRoute } = require('./lib/route.js')
 
 const startTime = new Date()
-logger.info('Wireguard Exporter server is starting...\n')
+logger.info('Wireguard Exporter server is starting...')
 
 async function bootstrap() {
   const app = fastify()
   process.on('SIGTERM', () => {
     app.close(() => {
-      logger.info(`Wireguard Exporter server stopped, total uptime: ${stopTime - startTime}\n`)
+      logger.info(`Wireguard Exporter server stopped, total uptime: ${stopTime - startTime}`)
       process.exit(0)
     })
   })
@@ -20,7 +20,7 @@ async function bootstrap() {
   process.on('exit', () => {
     app.close(() => {
       const stopTime = new Date()
-      logger.info(`Wireguard Exporter server stopped, total uptime: ${stopTime - startTime}\n`)
+      logger.info(`Wireguard Exporter server stopped, total uptime: ${stopTime - startTime}`)
     })
   })
 
@@ -59,8 +59,8 @@ async function bootstrap() {
   // fastify服务器一定要手动指定ip
   app.listen({ port: 3174, host: '0.0.0.0' }, () => {
     const endTime = new Date()
-    logger.info(`WireGuard Exporter server started successfully in ${endTime - startTime}ms\n`)
-    logger.info(`Http address: http://0.0.0.0:3174\n`)
+    logger.info(`WireGuard Exporter server started successfully in ${endTime - startTime}ms`)
+    logger.info(`Http address: http://0.0.0.0:3174`)
   })
 }
 bootstrap()

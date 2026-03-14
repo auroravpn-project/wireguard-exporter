@@ -12,7 +12,7 @@
   },
   "scripts": {
     "start": "node main.js",
-    "docker:build": "docker build -t wireguard-exporter .",
+    "docker:build": "docker build -t wireguard-exporter:latest .",
     "docker:save": "docker save wireguard-exporter -o wireguard-exporter.tar"
   },
   "keywords": [],
