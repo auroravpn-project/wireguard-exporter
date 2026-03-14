@@ -1,6 +1,11 @@
-# WireGuard Exporter
+# WireGuard-Exporter
 
-## 安装
+### Table of Contents
+
+- [Installation](#Installation)
+- [API References](#API-References)
+
+### Installation
 
 ```bash
 docker run -d --name wg \
@@ -10,19 +15,29 @@ docker run -d --name wg \
   wireguard-exporter
 ```
 
-## 公共参数
+或者使用 `Docker compose`
 
-**基地址** `http://localhost:3174`
+```yaml
+wireguard-exporter:
+  image: wireguard-exporter:latest
+  container_name: wireguard-exporter
+  restart: unless-stopped
+  network_mode: host
+  cap_add:
+    - NET_ADMIN
+  volumes:
+    - ./config/wg0.conf:/etc/wireguard/wg0.conf
+  healthcheck:
+    test: [ "CMD", "node", "-e", "require('http').get('http://localhost:3174/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))" ]
+    interval: 15s
+    timeout: 5s
+    retries: 3
+    start_period: 10s
+```
 
-**请求方法** `GET`
+### API references
 
-|   参数名   |                     类型                     |  必填  | 备注 |
-| :--------: | :------------------------------------------: | :----: | :--: |
-| **action** | `'ShowAllDump'` |`'SetPeer'` |`'RemovePeer'` | **是** | 操作 |
-
-## API 参考
-
-### ShowAllDump
+#### `ShowAllDump`
 
 获取对等点详细信息
 
@@ -61,7 +76,7 @@ http GET http://localhost:3174?action=ShowAllDump
 }
 ```
 
-### SetPeer
+#### `SetPeer`
 
 添加对等点
 
@@ -88,7 +103,7 @@ http GET http://localhost:3174?action=SetPeer&interfaceName=wg0&peerPublicKey=8G
 }
 ```
 
-### RemovePeer
+#### `RemovePeer`
 
 移除对等点
 

@@ -1,12 +1,12 @@
-# WireGuard本地配置
+# WireGuard Deployments
 
-## 1. 安装
+### Installation
 
 ```bash
 dnf install wireguard-tools -y
 ```
 
-## 2. 配置服务端
+### Configuration
 
 ```bash
 cat <<EOF > /etc/wireguard/wg0.conf
@@ -21,14 +21,14 @@ AllowedIPs = 10.0.0.2/32
 EOF
 ```
 
-## 3. IP转发
+### IP forwarding
 
 ```bash
 sudo sysctl -w net.ipv4.ip_forward=1
 echo "net.ipv4.ip_forward = 1" >> /etc/sysctl.conf
 ```
 
-## 4. NAT转发(重要)
+### NAT settings
 
 ```bash
 iptables -t nat -A POSTROUTING -o wg0 -j MASQUERADE
@@ -36,7 +36,7 @@ iptables -A FORWARD -i wg0 -j ACCEPT
 iptables -A FORWARD -o wg0 -j ACCEPT
 ```
 
-## 5. 防火墙
+### Firewall rules
 
 ```bash
 sudo firewall-cmd --permanent --add-port=51820/udp
@@ -44,7 +44,7 @@ sudo firewall-cmd --permanent --add-masquerade
 sudo firewall-cmd --reload
 ```
 
-## 6. 启动
+### Launch
 
 ```bash
 sudo systemctl enable wg-quick@wg0
